@@ -1,0 +1,13 @@
+feature,pearson_with_defect_count,point_biserial_with_is_defective,abs_corr
+cyclomatic_complexity,0.4895,0.2735,0.2735
+loc,0.3715,0.2436,0.2436
+cohesion,-0.1851,-0.2301,0.2301
+coupling,0.2291,0.2147,0.2147
+bug_fix_commit_ratio,0.1448,0.1892,0.1892
+code_churn,0.1534,0.1576,0.1576
+commit_frequency,0.098,0.1203,0.1203
+total_commits,0.1224,0.1195,0.1195
+avg_commit_size_loc,0.0967,0.1056,0.1056
+age_months,0.0991,0.0938,0.0938
+recent_commit_ratio,0.0967,0.0651,0.0651
+num_authors,0.0347,0.0221,0.0221

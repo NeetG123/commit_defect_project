@@ -1,0 +1,14 @@
+EXPERIMENT 6  —  HYPOTHESIS TESTING SUMMARY
+=====================================================
+Hypothesis     : H1 = mu_high > mu_low  (one-tailed)
+Test used      : Mann-Whitney U test (one-tailed)
+Statistic      : 200050.5000
+p-value        : 5.75793e-05
+alpha          : 0.05
+Decision       : REJECT H0
+Cohen's d      : 0.211  (small)
+
+MODEL-BASED ERROR ESTIMATES (test set, n=300)
+Type-I error  (FPR) : 0.1828
+Type-II error (FNR) : 0.4386
+Power (1-beta)      : 0.5614

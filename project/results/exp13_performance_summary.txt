@@ -1,0 +1,35 @@
+EXPERIMENT 13  —  PERFORMANCE ANALYSIS SUMMARY
+===================================================
+Model           : Gradient Boosting
+Features used   : cyclomatic_complexity, bug_fix_commit_ratio, loc, commit_frequency, cohesion, coupling, code_churn, recent_commit_ratio
+Test-set size   : 300  (defective = 114)
+
+CORE METRICS
+------------
+  Accuracy                    : 0.7200
+  Precision                   : 0.6531
+  Recall (TPR)                : 0.5614
+  F1-score                    : 0.6038
+  ROC-AUC                     : 0.7953
+  Avg-Precision (PR-AUC)      : 0.6831
+  Matthews CorrCoef (MCC)     : 0.3918
+
+THRESHOLD OPTIMISATION
+----------------------
+  Best threshold              : 0.260
+  Precision @ best threshold  : 0.587
+  Recall    @ best threshold  : 0.860
+  F1        @ best threshold  : 0.698
+
+TOP 3 FEATURES BY IMPORTANCE
+----------------------------
+  cyclomatic_complexity       : 0.1794
+  cohesion                    : 0.1495
+  code_churn                  : 0.1359
+
+LEARNING CURVE OBSERVATIONS
+---------------------------
+  Train F1 (final) : 0.925
+  Valid F1 (final) : 0.607
+  Gap              : 0.318
+  Diagnosis        : Over-fitting (large gap)

@@ -1,0 +1,147 @@
+EXPERIMENT 1  —  COLLECTION OF EMPIRICAL STUDIES &
+                 IDENTIFICATION OF RESEARCH GAPS
+===================================================================
+
+Topic:  Empirical Study of Commit Frequency and Defect Density
+-------------------------------------------------------------------
+
+1. COLLECTION OF EMPIRICAL STUDIES
+-------------------------------------------------------------------
+
+The following landmark empirical studies on commit activity, process
+metrics, and defect prediction form the basis of this project.
+
+[S1] Nagappan, N., & Ball, T. (2005). "Use of Relative Code Churn
+     Measures to Predict System Defect Density." ICSE 2005.
+     - Studied Windows Server 2003 and demonstrated that relative
+       code churn metrics are superior to absolute churn for
+       predicting system defect density.
+     - Key metrics: churned LOC, deleted LOC, file count.
+
+[S2] Moser, R., Pedrycz, W., & Succi, G. (2008). "A Comparative
+     Analysis of the Efficiency of Change Metrics and Static Code
+     Attributes for Defect Prediction." ICSE 2008.
+     - Compared process (commit-based) metrics with static code
+       metrics on the Eclipse project.
+     - Finding: process metrics outperformed product metrics for
+       defect prediction.
+
+[S3] Rahman, F., & Devanbu, P. (2013). "How, and Why, Process Metrics
+     are Better." ICSE 2013.
+     - Large-scale study across 85 Apache projects.
+     - Reported that process metrics (e.g., commits, developers,
+       LOC churn) are more stable and portable than product metrics.
+
+[S4] Kamei, Y., Shihab, E., Adams, B., Hassan, A.E., Mockus, A.,
+     Sinha, A., & Ubayashi, N. (2013). "A Large-Scale Empirical
+     Study of Just-In-Time Quality Assurance." IEEE TSE 39(6).
+     - Introduced commit-level defect prediction using 14 process
+       metrics including size, diffusion, purpose, and history.
+     - Dataset spans 6 OSS + commercial projects; average AUC 0.68.
+
+[S5] Hassan, A. E. (2009). "Predicting Faults Using the Complexity
+     of Code Changes." ICSE 2009.
+     - Proposed entropy of change as a predictor of future defects.
+     - Showed that complexity of commits (rather than count alone)
+       correlates more strongly with defects.
+
+[S6] D'Ambros, M., Lanza, M., & Robbes, R. (2010). "An Extensive
+     Comparison of Bug Prediction Approaches." MSR 2010.
+     - Compared CK object-oriented metrics, LOC, process metrics,
+       and change entropy on 5 large systems.
+     - Found bug-fix history (process) to be the strongest predictor.
+
+[S7] Jureczko, M., & Madeyski, L. (2010). "Towards Identifying
+     Software Project Clusters with Regard to Defect Prediction."
+     PROMISE 2010.
+     - Produced the PROMISE dataset (ant, camel, ivy, jedit, log4j,
+       lucene, poi, xalan), which this project uses as inspiration
+       for its synthetic dataset schema.
+
+[S8] Menzies, T., Greenwald, J., & Frank, A. (2007). "Data Mining
+     Static Code Attributes to Learn Defect Predictors." IEEE TSE.
+     - Classical benchmark on defect prediction; advocated simple
+       learners (Naive Bayes, logistic regression) with feature
+       selection (information gain).
+
+[S9] Zhou, Y., et al. (2018). "How Far We Have Progressed in the
+     Journey? An Examination of Cross-Project Defect Prediction."
+     ACM TOSEM.
+     - Evaluated cross-project defect models; highlighted the need
+       for project-specific tuning and feature normalization.
+
+[S10] Shin, Y., Meneely, A., Williams, L., & Osborne, J.A. (2011).
+      "Evaluating Complexity, Code Churn, and Developer Activity
+      Metrics as Indicators of Software Vulnerabilities." IEEE TSE.
+      - Confirmed that developer activity (commit count, authors)
+        correlates strongly with vulnerability density.
+
+[S11] McIntosh, S., Kamei, Y., Adams, B., & Hassan, A.E. (2016).
+      "An Empirical Study of the Impact of Modern Code Review
+      Practices on Software Quality." ESE 21(5).
+      - Found that frequency and diffusion of commits are significant
+        predictors of post-release defects, even after code review.
+
+[S12] Bird, C., Nagappan, N., Murphy, B., Gall, H., & Devanbu, P.
+      (2011). "Don't Touch My Code! Examining the Effects of
+      Ownership on Software Quality." ESEC/FSE 2011.
+      - Showed that high number of minor contributors per module
+        raises defect rates — echoing the num_authors feature used
+        here.
+
+
+2. SUMMARY OF RECURRING FINDINGS
+-------------------------------------------------------------------
+  F1.  Commit frequency / count is consistently predictive of defect
+       counts across projects and languages (S2, S3, S4, S10).
+  F2.  Code churn (added + deleted LOC) is a top-ranked feature
+       (S1, S2, S6).
+  F3.  Bug-fix commit ratio and change entropy outperform plain
+       commit count when available (S4, S5).
+  F4.  Process metrics generally beat product (static) metrics for
+       defect prediction (S2, S3, S6).
+  F5.  Models achieve AUC in the 0.65–0.80 range on PROMISE-style
+       datasets; Random Forest, Gradient Boosting, and Logistic
+       Regression dominate (S4, S7, S8, S9).
+
+
+3. IDENTIFIED RESEARCH GAPS
+-------------------------------------------------------------------
+  G1. LIMITED GRANULARITY
+      Most studies treat commits in aggregate per release; few
+      analyse *rate* (commits per month) together with complexity
+      and cohesion in a unified model.
+
+  G2. CLASS-IMBALANCE HANDLING
+      PROMISE-style datasets are moderately imbalanced (15–45 %).
+      Most studies report accuracy but not balanced F1, MCC, or
+      PR-AUC — metrics more faithful to the minority class.
+
+  G3. LACK OF FORMAL HYPOTHESIS TESTING
+      Many papers report correlations but not hypothesis tests with
+      effect sizes (Cohen's d) and Type-I/Type-II error estimates.
+
+  G4. SHALLOW FEATURE-RANKING COMPARISONS
+      Few studies compare correlation-based, ReliefF, information
+      gain, and PCA on the same dataset with the same classifier.
+
+  G5. WEAK NON-PARAMETRIC ANALYSIS
+      Cross-model comparisons rarely use Friedman + Nemenyi at
+      alpha = 0.05 with k-fold paired scores; they stop at point
+      estimates (mean accuracy).
+
+
+4. HOW THIS PROJECT ADDRESSES THE GAPS
+-------------------------------------------------------------------
+  - (G1) Dataset includes commit_frequency AS A RATE (commits/month)
+    alongside code churn, cohesion, coupling, complexity.
+  - (G2) Reports Accuracy, Precision, Recall, F1, ROC-AUC, PR-AUC,
+    and MCC (Experiment 13).
+  - (G3) Experiments 6 & 7 formulate explicit H0/H1, compute
+    t-statistic, p-value, Cohen's d, and estimate alpha and beta
+    from the classifier's confusion matrix.
+  - (G4) Experiment 4 implements correlation, ReliefF, information
+    gain, and PCA in one script + combined ranking.
+  - (G5) Experiments 9–12 implement Friedman chi-square, Nemenyi
+    critical difference, Wilcoxon signed-rank, and ANOVA on 10-fold
+    classifier scores.

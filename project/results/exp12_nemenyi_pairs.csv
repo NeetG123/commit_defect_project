@@ -1,0 +1,11 @@
+pair,rank_diff,CD,significant
+LogReg vs DTree,2.1,1.929,YES
+LogReg vs RF,0.3,1.929,no
+LogReg vs SVM,0.2,1.929,no
+LogReg vs GBoost,0.5,1.929,no
+DTree vs RF,2.4,1.929,YES
+DTree vs SVM,1.9,1.929,no
+DTree vs GBoost,1.6,1.929,no
+RF vs SVM,0.5,1.929,no
+RF vs GBoost,0.8,1.929,no
+SVM vs GBoost,0.3,1.929,no

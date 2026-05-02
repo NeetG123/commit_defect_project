@@ -1,0 +1,19 @@
+EDA KEY INSIGHTS
+==================================================
+
+Top features correlated with defect_count:
+  is_defective                 : 0.764
+  cyclomatic_complexity        : 0.490
+  defect_density               : 0.444
+  loc                          : 0.371
+  coupling                     : 0.229
+  cohesion                     : 0.185
+  code_churn                   : 0.153
+  bug_fix_commit_ratio         : 0.145
+
+Pearson r (commit_frequency ↔ defect_count): 0.098
+Defect rate per commit_frequency quartile:
+  Q1 : 0.268
+  Q2 : 0.395
+  Q3 : 0.437
+  Q4 : 0.427

@@ -1,0 +1,9 @@
+feature,importance
+cyclomatic_complexity,0.1794
+cohesion,0.1495
+code_churn,0.1359
+bug_fix_commit_ratio,0.1329
+coupling,0.1316
+commit_frequency,0.1019
+loc,0.0946
+recent_commit_ratio,0.0742

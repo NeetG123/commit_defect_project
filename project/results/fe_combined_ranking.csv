@@ -1,0 +1,13 @@
+feature,abs_corr,relief_weight,info_gain,rank_corr,rank_relief,rank_ig,avg_rank
+cyclomatic_complexity,0.2735,0.08085,0.0828,1,1,1,1.0
+bug_fix_commit_ratio,0.1892,0.07904,0.0383,5,2,2,3.0
+loc,0.2436,0.03049,0.0155,2,7,6,5.0
+commit_frequency,0.1203,0.04931,0.0271,7,4,4,5.0
+cohesion,0.2301,0.03011,0.0369,3,9,3,5.0
+coupling,0.2147,0.05142,0.0082,4,3,8,5.0
+code_churn,0.1576,0.03014,0.0107,6,8,7,7.0
+recent_commit_ratio,0.0651,0.03558,0.0218,11,5,5,7.0
+avg_commit_size_loc,0.1056,0.03549,0.0002,9,6,11,8.666666666666666
+total_commits,0.1195,0.01323,0.0028,8,10,10,9.333333333333334
+age_months,0.0938,0.01259,0.0071,10,11,9,10.0
+num_authors,0.0221,0.00896,0.0,12,12,12,12.0

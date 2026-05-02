@@ -1,0 +1,13 @@
+feature,relief_weight
+cyclomatic_complexity,0.08085
+bug_fix_commit_ratio,0.07904
+coupling,0.05142
+commit_frequency,0.04931
+recent_commit_ratio,0.03558
+avg_commit_size_loc,0.03549
+loc,0.03049
+code_churn,0.03014
+cohesion,0.03011
+total_commits,0.01323
+age_months,0.01259
+num_authors,0.00896

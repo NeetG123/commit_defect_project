@@ -1,0 +1,235 @@
+SPSS PROCEDURE GUIDE — EXPERIMENTS 7 TO 12
+===================================================================
+Dataset file : commit_defect_dataset.csv  (1200 rows, 17 columns)
+
+PRELIMINARY STEP — LOADING THE DATASET IN SPSS
+-------------------------------------------------------------------
+  1. File -> Open -> Data...
+  2. Files of type: Text (*.csv)
+  3. Select  commit_defect_dataset.csv  -> Open
+  4. In the Text Import Wizard:
+       - First line contains variable names:  YES
+       - Delimiter: Comma
+       - Decimal symbol: .  (full stop)
+       - Missing value indicator: (none)
+  5. Click Finish.
+  6. Verify the following variable types in Variable View:
+       project (String, nominal)
+       is_defective (Numeric, nominal, 0 = No, 1 = Yes)
+       all others (Numeric, scale)
+
+===================================================================
+EXPERIMENT 7  —  INDEPENDENT-SAMPLES t-TEST
+===================================================================
+Research question
+  Do modules with HIGH commit frequency have a different mean
+  defect_count than modules with LOW commit frequency?
+
+  H0: mean_high = mean_low
+  H1: mean_high ≠ mean_low           (alpha = 0.05)
+
+STEP 1 — Create the grouping variable
+  Transform -> Compute Variable
+    Target Variable : cf_group
+    Numeric Expression:
+        1 * (commit_frequency <= 1.194) + 2 * (commit_frequency > 1.194)
+    (1.194 is the median reported in Experiment 3; replace with the
+    exact median from your own run — Analyze -> Descriptive Statistics
+    -> Frequencies -> Statistics -> Median.)
+  Click OK. Then in Variable View add value labels:
+        1 = "Low",  2 = "High"
+
+STEP 2 — Run the test
+  Analyze -> Compare Means -> Independent-Samples T Test
+    Test Variable(s)     : defect_count
+    Grouping Variable    : cf_group
+      Define Groups...    Group 1 = 1   Group 2 = 2
+  Click OK.
+
+STEP 3 — Read the output
+  Two tables appear:
+  (a) Group Statistics — mean, SD, SE for each group.
+  (b) Independent Samples Test:
+      - Levene's Test for Equality of Variances (F, p)
+        * If p >= 0.05 read the "Equal variances assumed" row.
+        * If p <  0.05 read the "Equal variances not assumed" row.
+      - t, df, Sig. (2-tailed), Mean Difference, 95% CI.
+
+EXPECTED NUMBERS (from this project's dataset)
+    Levene p = 0.03   (unequal variances assumed)
+    t = 3.66  df ≈ 1198   p = 0.00027
+    Decision: REJECT H0 — high-frequency modules have significantly
+    more defects.
+
+===================================================================
+EXPERIMENT 8  —  CHI-SQUARE TEST OF INDEPENDENCE
+===================================================================
+Research question
+  Is defect status (is_defective) independent of commit-frequency
+  category (Low / Medium / High)?
+
+  H0: the two variables are independent.
+  H1: they are associated.          (alpha = 0.05)
+
+STEP 1 — Create a 3-level commit-frequency category
+  Transform -> Visual Binning...
+    Variable to bin : commit_frequency
+    Binned Variable : cf_cat
+    Click Make Cutpoints...
+      - Equal Percentiles Based on Scanned Cases
+      - Number of Cutpoints: 2   (produces 3 bins)
+    Click Apply.
+    Label the three bins: 1 = Low, 2 = Medium, 3 = High.
+
+STEP 2 — Run the test
+  Analyze -> Descriptive Statistics -> Crosstabs
+    Row(s)        : cf_cat
+    Column(s)     : is_defective
+    Statistics... : Chi-square, Phi and Cramer's V
+    Cells...      : Observed, Expected, Row percentages
+  Click OK.
+
+STEP 3 — Read the output
+  - Crosstabulation table (observed & expected counts).
+  - Chi-Square Tests table:
+      Pearson Chi-Square  value, df, Asymptotic Sig. (2-sided).
+  - Symmetric Measures table:
+      Cramer's V (effect size).
+
+EXPECTED NUMBERS
+    Pearson chi² = 27.55, df = 2, p < 0.001
+    Cramer's V = 0.152  (small-to-moderate association)
+    Decision: REJECT H0 — commit frequency and defect status are
+    statistically associated.
+
+===================================================================
+EXPERIMENT 9  —  FRIEDMAN TEST
+===================================================================
+Use case
+  Compare accuracies of k=5 classifiers across N=10 folds of the
+  same cross-validation split. Fold is the "block"; classifier is
+  the "treatment".
+
+STEP 1 — Prepare a new SPSS file
+  Create a dataset where:
+    - Rows   = folds       (10 rows, Fold1 ... Fold10)
+    - Columns = classifiers: LogReg, DTree, RF, SVM, GBoost
+  Import exp9_fold_accuracies.csv produced by the Python script.
+
+STEP 2 — Run the test
+  Analyze -> Nonparametric Tests -> Legacy Dialogs -> K Related Samples
+    Test Variables: LogReg, DTree, RF, SVM, GBoost
+    Test Type     : Friedman (default)
+  Click OK.
+
+STEP 3 — Read the output
+  Ranks table          : mean rank of each classifier.
+  Test Statistics      : N, Chi-Square, df, Asymptotic Sig.
+
+EXPECTED NUMBERS
+    Friedman chi² = 14.60, df = 4, p = 0.006
+    Decision: REJECT H0 — at least one classifier differs.
+
+===================================================================
+EXPERIMENT 10  —  WILCOXON SIGNED-RANK TEST
+===================================================================
+Use case
+  Pairwise comparison of the two best classifiers on the same 10
+  folds (paired data).
+
+STEP 1 — Use the same "folds × classifiers" SPSS file as Exp 9.
+
+STEP 2 — Run the test
+  Analyze -> Nonparametric Tests -> Legacy Dialogs -> 2 Related Samples
+    Test Pairs:   Variable1 = RF   Variable2 = LogReg
+    Test Type : Wilcoxon (default)
+  Click OK.
+
+STEP 3 — Read the output
+  Ranks            : positive, negative, tie counts.
+  Test Statistics  : Z, Asymp. Sig. (2-tailed).
+
+EXPECTED NUMBERS
+    W = 21.0,  Z ≈ -0.10,  p ≈ 0.92
+    Decision: FAIL to reject H0 — RF and LogReg perform comparably.
+
+===================================================================
+EXPERIMENT 11  —  ONE-WAY ANOVA
+===================================================================
+Research question
+  Is the mean defect_count the same across the 8 projects?
+
+  H0: mu_ant = mu_camel = ... = mu_xalan
+  H1: at least one mean differs       (alpha = 0.05)
+
+STEP 1 — Use the main dataset.
+
+STEP 2 — Run the test
+  Analyze -> Compare Means -> One-Way ANOVA
+    Dependent List : defect_count
+    Factor         : project
+    Options...     : Descriptive, Homogeneity of Variance
+    Post Hoc...    : Tukey (alpha = 0.05)
+  Click OK.
+
+STEP 3 — Read the output
+  Descriptives            : N, mean, SD per project.
+  Test of Homogeneity     : Levene's p.
+  ANOVA                   : F, df1, df2, Sig.
+  Multiple Comparisons    : pairwise Tukey HSD.
+
+EXPECTED NUMBERS
+    F(7, 1192) = 0.56,  p = 0.79
+    Decision: FAIL to reject H0 — defect counts do not differ
+    significantly across projects.
+
+===================================================================
+EXPERIMENT 12  —  NEMENYI POST-HOC TEST
+===================================================================
+Context
+  When Experiment 9's Friedman test is significant, we apply the
+  Nemenyi post-hoc to identify WHICH classifier pairs differ.
+
+  SPSS does not ship with a dedicated Nemenyi dialog, so use EITHER
+  (A) Non-parametric K-related with pairwise comparisons, OR
+  (B) compute the Critical Difference manually.
+
+OPTION A — SPSS built-in (v22+)
+  Analyze -> Nonparametric Tests -> Related Samples...
+    Fields: select LogReg, DTree, RF, SVM, GBoost under Test Fields.
+    Settings -> Customize tests -> Tick "Friedman's 2-way ANOVA by
+               ranks (k samples)".
+  Run. In the output viewer, DOUBLE-click the Hypothesis-Test
+  summary. When it opens, click "View" -> "Pairwise Comparisons".
+  SPSS will show the adjusted p-values and standard error; the
+  adjustment is Bonferroni. (Note: SPSS labels this the
+  "Nemenyi / Bonferroni-corrected" post-hoc.)
+
+OPTION B — Manual Critical Difference
+  Formula:   CD = q_alpha * sqrt( k(k+1) / 6N )
+    k = number of classifiers (5)
+    N = number of folds       (10)
+    q_0.05  for k = 5         = 2.728
+  CD = 2.728 * sqrt(5*6 / 60) = 2.728 * sqrt(0.5) = 1.929
+
+  From Experiment 9's mean ranks:
+     RF=2.2, LogReg=2.5, SVM=2.7, GBoost=3.0, DTree=4.6
+  Significant pairs (|diff| > 1.929):
+     LogReg vs DTree   diff=2.1  significant
+     RF    vs DTree    diff=2.4  significant
+  All other pairs are statistically indistinguishable.
+
+EXPECTED NUMBERS
+    CD = 1.929 at alpha = 0.05
+    Significant pairs: {(LogReg, DTree), (RF, DTree)}
+
+===================================================================
+NOTES ON REPORTING IN SPSS
+-------------------------------------------------------------------
+  - Always copy the "Test Statistics" or "ANOVA" table, not just
+    the summary.
+  - Report in the form:  t(df) = value, p = value, Cohen's d = value.
+  - For non-parametric tests report  chi² (df) = value, p = value,
+    plus mean ranks.
+  - Paste the SPSS output tables as screenshots into the report's
+    Appendix C.

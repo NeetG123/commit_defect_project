@@ -1,0 +1,7 @@
+exp,test,statistic,p,decision
+7,t-test,3.6565,0.000267,Reject H0
+8,Chi-square,27.5465,1e-06,Reject H0
+9,Friedman,14.5979,0.005612,Reject H0
+10,Wilcoxon,21.0,0.921875,Retain H0
+11,ANOVA (one-way),0.5585,0.789976,Retain H0
+12,Nemenyi (CD),1.929,,Pairs in CSV

@@ -1,0 +1,9 @@
+,Correct,False Negative,False Positive
+cyclomatic_complexity,14.569,9.7,21.382
+bug_fix_commit_ratio,0.247,0.258,0.269
+loc,844.046,680.1,1441.294
+commit_frequency,1.209,1.236,1.264
+cohesion,0.729,0.695,0.695
+coupling,4.898,5.12,5.824
+code_churn,1404.648,1588.52,2261.088
+recent_commit_ratio,0.254,0.34,0.305
